@@ -1,7 +1,21 @@
+import Hero from "@/components/home/Hero";
+import PopularCategories from "@/components/home/PopularCategories";
+import FeaturedListings from "@/components/home/FeaturedListings";
+import HowItWorks from "@/components/home/HowItWorks";
+import WhyChoose from "@/components/home/WhyChoose";
+import Testimonials from "@/components/home/Testimonials";
+import CtaBanner from "@/components/home/CtaBanner";
+
 export default function HomePage() {
   return (
-    <div className="container-page section-pad">
-      <h1 className="text-4xl font-extrabold text-brand-900">Bechedaw.com is getting ready…</h1>
-    </div>
+    <>
+      <Hero />
+      <PopularCategories />
+      <FeaturedListings />
+      <HowItWorks />
+      <WhyChoose />
+      <Testimonials />
+      <CtaBanner />
+    </>
   );
 }
