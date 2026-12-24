@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sample verification document">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <rect x="24" y="24" width="592" height="352" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="3"/>
+  <rect x="24" y="24" width="592" height="72" rx="20" fill="#0f766e"/>
+  <rect x="24" y="64" width="592" height="32" fill="#0f766e"/>
+  <text x="52" y="69" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">BEC HEDAW SAMPLE VERIFICATION DOCUMENT</text>
+  <rect x="56" y="126" width="140" height="160" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="126" cy="182" r="34" fill="#94a3b8"/>
+  <path d="M70 286 C70 238 182 238 182 286 Z" fill="#94a3b8"/>
+  <rect x="230" y="132" width="330" height="18" rx="9" fill="#0f766e" opacity="0.75"/>
+  <rect x="230" y="168" width="250" height="12" rx="6" fill="#94a3b8" opacity="0.6"/>
+  <rect x="230" y="194" width="290" height="12" rx="6" fill="#94a3b8" opacity="0.6"/>
+  <rect x="230" y="220" width="210" height="12" rx="6" fill="#94a3b8" opacity="0.6"/>
+  <rect x="230" y="262" width="150" height="12" rx="6" fill="#94a3b8" opacity="0.6"/>
+  <rect x="230" y="300" width="110" height="34" rx="8" fill="#fbbf24" opacity="0.85"/>
+  <text x="285" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#78350f">SAMPLE ONLY</text>
+  <text x="52" y="356" font-family="Arial, sans-serif" font-size="14" fill="#475569">Demo file for Bechedaw seed data. Not a real identity document.</text>
+</svg>
