@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import AssistantWidget from "@/components/assistant/AssistantWidget";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -58,6 +59,7 @@ export default function RootLayout({ children }) {
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+          <AssistantWidget />
           <Toaster position="top-center" richColors closeButton expand={false} toastOptions={{ style: { fontFamily: "inherit" } }} />
         </AuthProvider>
       </body>
