@@ -105,3 +105,11 @@ export function titleCase(value = "") {
 export function errorMessage(error, fallback = "Something went wrong. Please try again.") {
   return error?.message || fallback;
 }
+
+/** Only allow same-origin, path-based redirect targets (prevents open redirects via ?next=). */
+export function safeNext(value) {
+  if (!value) return null;
+  const next = String(value);
+  if (!next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return null;
+  return next;
+}

@@ -26,6 +26,8 @@ export function AuthProvider({ children }) {
       if (error?.status === 401 || error?.status === 403) {
         tokenRef.current = null;
         setUser(null);
+        // A banned account passes BetterAuth sign-in but is blocked by the API — clear that session.
+        if (error?.status === 403) await authClient.signOut().catch(() => {});
       }
       return null;
     }
@@ -61,16 +63,29 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const signIn = useCallback(
-    async ({ email, password }) => {
-      const { error } = await authClient.signIn.email({ email, password, rememberMe: true });
-      if (error) throw new Error(authErrorMessage(error, "Could not sign you in."));
-      const fresh = await refreshUser();
-      if (!fresh) throw new Error("Signed in, but your profile could not be loaded. Please refresh and try again.");
-      return fresh;
-    },
-    [refreshUser],
-  );
+  const signIn = useCallback(async ({ email, password }) => {
+    const { error } = await authClient.signIn.email({ email, password, rememberMe: true });
+    if (error) throw new Error(authErrorMessage(error, "Could not sign you in."));
+
+    const token = await fetchJwtToken();
+    if (!token) throw new Error("Signed in, but your session token could not be created. Please try again.");
+
+    try {
+      const data = await api("/users/me", { token });
+      tokenRef.current = token;
+      setUser(data.user);
+      return data.user;
+    } catch (err) {
+      // Signed in with BetterAuth but rejected by the API (e.g. a suspended account): undo the session.
+      await authClient.signOut().catch(() => {});
+      tokenRef.current = null;
+      setUser(null);
+      if (err?.status === 403) {
+        throw new Error(err.message || "Your account has been suspended. Please contact support.");
+      }
+      throw new Error(err?.message || "Signed in, but your profile could not be loaded. Please try again.");
+    }
+  }, []);
 
   /**
    * Creates a BetterAuth account and, for "sell" intent, upgrades the account to a pending
