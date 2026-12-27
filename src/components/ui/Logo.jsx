@@ -26,15 +26,27 @@ export function LogoMark({ className = "h-9 w-9" }) {
   );
 }
 
-export default function Logo({ href = "/", className = "", markClass = "h-9 w-9", textClass = "text-[1.3rem]", hideText = false }) {
+export default function Logo({
+  href = "/",
+  className = "",
+  markClass = "h-9 w-9",
+  textClass = "text-[1.3rem]",
+  hideText = false,
+}) {
   return (
-    <Link href={href} className={`group inline-flex items-center gap-2.5 ${className}`} aria-label="Bechedaw home">
+    <Link
+      href={href}
+      className={`group inline-flex items-center gap-2.5 ${className}`}
+      aria-label="Bechedaw home"
+    >
       <span className="transition-transform duration-300 group-hover:-rotate-6">
         <LogoMark className={markClass} />
       </span>
       {!hideText && (
-        <span className={`font-extrabold tracking-tight text-brand-900 ${textClass}`}>
-          Bechedaw<span className="text-coral-500">.com</span>
+        <span
+          className={`font-extrabold tracking-tight text-brand-900 ${textClass}`}
+        >
+          Bechedaw<span className="text-coral-500"></span>
         </span>
       )}
     </Link>

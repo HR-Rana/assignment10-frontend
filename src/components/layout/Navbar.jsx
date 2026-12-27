@@ -34,7 +34,7 @@ const NAV_LINKS = [
   { label: "Browse Listings", href: "/listings" },
   { label: "Categories", href: "/categories" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  // { label: "Contact", href: "/contact" },
 ];
 
 function isActive(pathname, href) {
@@ -77,8 +77,18 @@ export default function Navbar() {
   // Close dropdowns on outside click / Escape.
   useEffect(() => {
     const onPointerDown = (event) => {
-      if (menu === "user" && userMenuRef.current && !userMenuRef.current.contains(event.target)) setMenu(null);
-      if (menu === "notifications" && notifRef.current && !notifRef.current.contains(event.target)) setMenu(null);
+      if (
+        menu === "user" &&
+        userMenuRef.current &&
+        !userMenuRef.current.contains(event.target)
+      )
+        setMenu(null);
+      if (
+        menu === "notifications" &&
+        notifRef.current &&
+        !notifRef.current.contains(event.target)
+      )
+        setMenu(null);
     };
     const onKeyDown = (event) => {
       if (event.key === "Escape") setMenu(null);
@@ -124,7 +134,9 @@ export default function Navbar() {
   const markAllRead = async () => {
     try {
       await authedApi("/notifications/read-all", { method: "PATCH" });
-      setNotifications((items) => items.map((item) => ({ ...item, isRead: true })));
+      setNotifications((items) =>
+        items.map((item) => ({ ...item, isRead: true })),
+      );
       setUnread(0);
       toast.success("All notifications marked as read");
     } catch (error) {
@@ -134,9 +146,15 @@ export default function Navbar() {
 
   const openNotification = async (item) => {
     if (!item.isRead) {
-      setNotifications((items) => items.map((entry) => (entry.id === item.id ? { ...entry, isRead: true } : entry)));
+      setNotifications((items) =>
+        items.map((entry) =>
+          entry.id === item.id ? { ...entry, isRead: true } : entry,
+        ),
+      );
       setUnread((count) => Math.max(0, count - 1));
-      authedApi(`/notifications/${item.id}/read`, { method: "PATCH" }).catch(() => {});
+      authedApi(`/notifications/${item.id}/read`, { method: "PATCH" }).catch(
+        () => {},
+      );
     }
     setMenu(null);
     if (item.link) router.push(item.link);
@@ -146,7 +164,9 @@ export default function Navbar() {
     event.preventDefault();
     const query = search.trim();
     setMobileOpen(false);
-    router.push(query ? `/listings?search=${encodeURIComponent(query)}` : "/listings");
+    router.push(
+      query ? `/listings?search=${encodeURIComponent(query)}` : "/listings",
+    );
   };
 
   const handleSignOut = async () => {
@@ -160,7 +180,8 @@ export default function Navbar() {
   };
 
   const dashHref = dashboardHomeFor(user);
-  const isSellerApproved = user?.role === "seller" && user?.sellerStatus === "approved";
+  const isSellerApproved =
+    user?.role === "seller" && user?.sellerStatus === "approved";
 
   return (
     <header
@@ -183,7 +204,9 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={`relative rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
-                  active ? "bg-brand-50 text-brand-800" : "text-base-content/70 hover:bg-base-200/70 hover:text-base-content"
+                  active
+                    ? "bg-brand-50 text-brand-800"
+                    : "text-base-content/70 hover:bg-base-200/70 hover:text-base-content"
                 }`}
               >
                 {link.label}
@@ -193,7 +216,11 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop search */}
-        <form onSubmit={handleSearch} className="ml-auto hidden min-w-0 flex-1 md:block lg:max-w-xs xl:max-w-sm" role="search">
+        <form
+          onSubmit={handleSearch}
+          className="ml-auto hidden min-w-0 flex-1 md:block lg:max-w-xs xl:max-w-sm"
+          role="search"
+        >
           <label className="relative block">
             <span className="sr-only">Search listings</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-base-content/40" />
@@ -219,7 +246,10 @@ export default function Navbar() {
           </button>
 
           {loading ? (
-            <div className="flex h-10 w-10 items-center justify-center text-brand-700" aria-label="Checking session">
+            <div
+              className="flex h-10 w-10 items-center justify-center text-brand-700"
+              aria-label="Checking session"
+            >
               <Spinner className="h-5 w-5" />
             </div>
           ) : !user ? (
@@ -227,7 +257,10 @@ export default function Navbar() {
               <Link href="/login" className="btn-ghost-brand !px-3.5">
                 Login
               </Link>
-              <Link href="/register" className="btn-brand !px-4 !py-2.5 text-sm">
+              <Link
+                href="/register"
+                className="btn-brand !px-4 !py-2.5 text-sm"
+              >
                 Register
               </Link>
             </div>
@@ -255,11 +288,17 @@ export default function Navbar() {
                     <div className="flex items-center justify-between border-b border-base-200 px-4 py-3">
                       <p className="text-sm font-extrabold">Notifications</p>
                       {unread > 0 ? (
-                        <button type="button" onClick={markAllRead} className="text-xs font-bold text-brand-700 hover:text-brand-900">
+                        <button
+                          type="button"
+                          onClick={markAllRead}
+                          className="text-xs font-bold text-brand-700 hover:text-brand-900"
+                        >
                           Mark all as read
                         </button>
                       ) : (
-                        <span className="text-xs text-base-content/45">You&apos;re all caught up</span>
+                        <span className="text-xs text-base-content/45">
+                          You&apos;re all caught up
+                        </span>
                       )}
                     </div>
                     <div className="max-h-96 overflow-y-auto">
@@ -270,8 +309,13 @@ export default function Navbar() {
                       ) : notifications.length === 0 ? (
                         <div className="px-4 py-10 text-center">
                           <Bell className="mx-auto mb-2 h-6 w-6 text-base-content/25" />
-                          <p className="text-sm font-semibold text-base-content/70">No notifications yet</p>
-                          <p className="mt-1 text-xs text-base-content/50">Order updates and listing approvals will show up here.</p>
+                          <p className="text-sm font-semibold text-base-content/70">
+                            No notifications yet
+                          </p>
+                          <p className="mt-1 text-xs text-base-content/50">
+                            Order updates and listing approvals will show up
+                            here.
+                          </p>
                         </div>
                       ) : (
                         notifications.map((item) => (
@@ -283,11 +327,19 @@ export default function Navbar() {
                               item.isRead ? "bg-base-100" : "bg-brand-50/60"
                             }`}
                           >
-                            <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${item.isRead ? "bg-base-300" : "bg-coral-500"}`} />
+                            <span
+                              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${item.isRead ? "bg-base-300" : "bg-coral-500"}`}
+                            />
                             <span className="min-w-0">
-                              <span className="block truncate text-sm font-bold text-base-content">{item.title}</span>
-                              <span className="mt-0.5 block text-xs leading-relaxed text-base-content/60 line-clamp-2">{item.message}</span>
-                              <span className="mt-1 block text-[11px] font-medium text-base-content/40">{timeAgo(item.createdAt)}</span>
+                              <span className="block truncate text-sm font-bold text-base-content">
+                                {item.title}
+                              </span>
+                              <span className="mt-0.5 block text-xs leading-relaxed text-base-content/60 line-clamp-2">
+                                {item.message}
+                              </span>
+                              <span className="mt-1 block text-[11px] font-medium text-base-content/40">
+                                {timeAgo(item.createdAt)}
+                              </span>
                             </span>
                           </button>
                         ))
@@ -307,43 +359,80 @@ export default function Navbar() {
                   className="flex items-center gap-2 rounded-full border border-base-300/80 bg-base-100 py-1 pl-1 pr-2 transition hover:border-brand-600/40 hover:bg-brand-50/50"
                 >
                   <Avatar src={user.profileImage} name={user.name} size="sm" />
-                  <span className="hidden max-w-24 truncate text-sm font-bold text-base-content sm:block">{user.name.split(" ")[0]}</span>
-                  <ChevronDown className={`h-4 w-4 text-base-content/50 transition ${menu === "user" ? "rotate-180" : ""}`} />
+                  <span className="hidden max-w-24 truncate text-sm font-bold text-base-content sm:block">
+                    {user.name.split(" ")[0]}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-base-content/50 transition ${menu === "user" ? "rotate-180" : ""}`}
+                  />
                 </button>
 
                 {menu === "user" && (
                   <div className="animate-pop absolute right-0 top-12 z-50 w-64 overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-2xl">
                     <div className="flex items-center gap-3 border-b border-base-200 bg-base-200/40 px-4 py-3.5">
-                      <Avatar src={user.profileImage} name={user.name} size="md" />
+                      <Avatar
+                        src={user.profileImage}
+                        name={user.name}
+                        size="md"
+                      />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-extrabold">{user.name}</p>
-                        <p className="truncate text-xs text-base-content/55">{user.email}</p>
+                        <p className="truncate text-sm font-extrabold">
+                          {user.name}
+                        </p>
+                        <p className="truncate text-xs text-base-content/55">
+                          {user.email}
+                        </p>
                       </div>
                     </div>
                     <div className="p-1.5">
-                      <Link href={dashHref} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800">
-                        <LayoutDashboard className="h-4 w-4" /> {user.role === "admin" ? "Admin Dashboard" : isSellerApproved ? "Seller Dashboard" : "My Dashboard"}
+                      <Link
+                        href={dashHref}
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800"
+                      >
+                        <LayoutDashboard className="h-4 w-4" />{" "}
+                        {user.role === "admin"
+                          ? "Admin Dashboard"
+                          : isSellerApproved
+                            ? "Seller Dashboard"
+                            : "My Dashboard"}
                       </Link>
                       {isSellerApproved && (
-                        <Link href="/dashboard/seller/listings" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800">
+                        <Link
+                          href="/dashboard/seller/listings"
+                          className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800"
+                        >
                           <Tag className="h-4 w-4" /> My Listings
                         </Link>
                       )}
                       {user.role !== "admin" && !isSellerApproved && (
-                        <Link href="/dashboard/user/become-seller" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800">
+                        <Link
+                          href="/dashboard/user/become-seller"
+                          className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800"
+                        >
                           <Store className="h-4 w-4" /> Become a Seller
                         </Link>
                       )}
-                      <Link href="/dashboard/user/orders" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800">
+                      <Link
+                        href="/dashboard/user/orders"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800"
+                      >
                         <Package className="h-4 w-4" /> My Orders
                       </Link>
-                      <Link href="/dashboard/user/wishlist" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800">
+                      <Link
+                        href="/dashboard/user/wishlist"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800"
+                      >
                         <Heart className="h-4 w-4" /> Wishlist
                         {user.wishlistCount > 0 && (
-                          <span className="ml-auto rounded-full bg-sand-100 px-2 py-0.5 text-[11px] font-bold text-base-content/60">{user.wishlistCount}</span>
+                          <span className="ml-auto rounded-full bg-sand-100 px-2 py-0.5 text-[11px] font-bold text-base-content/60">
+                            {user.wishlistCount}
+                          </span>
                         )}
                       </Link>
-                      <Link href="/dashboard/profile" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800">
+                      <Link
+                        href="/dashboard/profile"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 transition hover:bg-brand-50 hover:text-brand-800"
+                      >
                         <Settings className="h-4 w-4" /> Profile Settings
                       </Link>
                     </div>
@@ -354,7 +443,12 @@ export default function Navbar() {
                         disabled={signingOut}
                         className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-rose-700 transition hover:bg-rose-50 disabled:opacity-60"
                       >
-                        {signingOut ? <Spinner /> : <LogOut className="h-4 w-4" />} Logout
+                        {signingOut ? (
+                          <Spinner />
+                        ) : (
+                          <LogOut className="h-4 w-4" />
+                        )}{" "}
+                        Logout
                       </button>
                     </div>
                   </div>
@@ -371,7 +465,11 @@ export default function Navbar() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
@@ -401,7 +499,9 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-xl px-4 py-3 text-[15px] font-bold transition ${
-                    isActive(pathname, link.href) ? "bg-brand-50 text-brand-800" : "text-base-content/80 hover:bg-base-200"
+                    isActive(pathname, link.href)
+                      ? "bg-brand-50 text-brand-800"
+                      : "text-base-content/80 hover:bg-base-200"
                   }`}
                 >
                   {link.label}
@@ -421,17 +521,29 @@ export default function Navbar() {
                 <Sparkles className="h-4 w-4" />
               </span>
               <span>
-                <span className="block text-sm font-extrabold text-brand-900">Ask Bechedaw Assistant</span>
-                <span className="block text-xs text-brand-800/70">Get real listing picks in seconds</span>
+                <span className="block text-sm font-extrabold text-brand-900">
+                  Ask Bechedaw Assistant
+                </span>
+                <span className="block text-xs text-brand-800/70">
+                  Get real listing picks in seconds
+                </span>
               </span>
             </button>
 
             {!loading && !user && (
               <div className="grid grid-cols-2 gap-3">
-                <Link href="/login" onClick={() => setMobileOpen(false)} className="btn-outline-brand w-full">
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-outline-brand w-full"
+                >
                   Login
                 </Link>
-                <Link href="/register" onClick={() => setMobileOpen(false)} className="btn-brand w-full">
+                <Link
+                  href="/register"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-brand w-full"
+                >
                   Register
                 </Link>
               </div>
@@ -442,23 +554,43 @@ export default function Navbar() {
                 <div className="flex items-center gap-3">
                   <Avatar src={user.profileImage} name={user.name} size="md" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-extrabold">{user.name}</p>
-                    <p className="truncate text-xs text-base-content/55">{user.email}</p>
+                    <p className="truncate text-sm font-extrabold">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-xs text-base-content/55">
+                      {user.email}
+                    </p>
                   </div>
                 </div>
                 <div className="grid gap-1">
-                  <Link href={dashHref} onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100">
+                  <Link
+                    href={dashHref}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100"
+                  >
                     <LayoutDashboard className="h-4 w-4" /> Dashboard
                   </Link>
                   {isSellerApproved && (
-                    <Link href="/dashboard/seller/listings/new" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100">
+                    <Link
+                      href="/dashboard/seller/listings/new"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100"
+                    >
                       <CirclePlus className="h-4 w-4" /> Add Listing
                     </Link>
                   )}
-                  <Link href="/dashboard/user/orders" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100">
+                  <Link
+                    href="/dashboard/user/orders"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100"
+                  >
                     <Package className="h-4 w-4" /> My Orders
                   </Link>
-                  <Link href="/dashboard/profile" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100">
+                  <Link
+                    href="/dashboard/profile"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-base-content/80 hover:bg-base-100"
+                  >
                     <Settings className="h-4 w-4" /> Profile Settings
                   </Link>
                   <button
