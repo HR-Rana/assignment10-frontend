@@ -107,7 +107,7 @@ The client proxies `/api/*` to the Express API via a Next.js rewrite in `next.co
 ```bash
 # in the backend repo
 npm install
-npm run dev:memory             # API on http://localhost:5000 with seeded in-memory MongoDB
+npm run dev:memory             # API on http://localhost:5000 with persistent local MongoDB (server/.mongo-memory), auto-seeded
 ```
 
 Environment variables (`.env.example`):
