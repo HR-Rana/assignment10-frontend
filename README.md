@@ -107,7 +107,7 @@ The client proxies `/api/*` to the Express API via a Next.js rewrite in `next.co
 ```bash
 # in the backend repo
 npm install
-npm run dev:memory             # API on http://localhost:5000 with persistent local MongoDB (server/.mongo-memory), auto-seeded
+npm run dev:memory             # API on http://localhost:5000 with persistent local MongoDB (backend/.mongo-memory), auto-seeded
 ```
 
 Environment variables (`.env.example`):
@@ -140,7 +140,7 @@ Seeded by the backend (`npm run seed` or `npm run dev:memory`):
 ## 7. Project structure
 
 ```
-client/
+frontend/
 ├─ public/images/seed/       # Seed listing photos, category covers, avatars
 ├─ src/
 │  ├─ app/                   # App Router routes (see route map), loading/error/not-found
