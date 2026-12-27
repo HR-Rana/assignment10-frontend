@@ -25,6 +25,7 @@ const DEFAULTS = {
   maxPrice: "",
   sort: "newest",
   page: "1",
+  featured: "",
 };
 
 function parsePrice(value) {
@@ -41,7 +42,7 @@ export default function BrowseClient() {
 
   const params = useMemo(() => {
     const sp = new URLSearchParams(searchParams.toString());
-    const pick = (key) => (sp.get(key) ?? DEFAULTS[key]).toString();
+    const pick = (key) => (sp.get(key) ?? DEFAULTS[key] ?? "").toString();
     const rawSort = pick("sort");
     const parsedPage = Number.parseInt(pick("page"), 10);
     return {
