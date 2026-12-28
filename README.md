@@ -98,7 +98,7 @@ No TypeScript packages, no AI SDK on the client (Gemini is called **only** from 
 
 ```bash
 npm install
-cp .env.example .env.local     # on Windows: copy .env.example .env.local
+# create .env.local with the variables below (never committed)
 npm run dev                    # http://localhost:3000
 ```
 
@@ -110,7 +110,7 @@ npm install
 npm run dev:memory             # API on http://localhost:5000 with persistent local MongoDB (backend/.mongo-memory), auto-seeded
 ```
 
-Environment variables (`.env.example`):
+Environment variables (create `.env.local` locally and add the same keys in the Vercel dashboard):
 
 | Variable | Description |
 |---|---|
